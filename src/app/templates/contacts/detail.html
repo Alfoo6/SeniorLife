@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% from 'components/form_macros.html' import check, errors %}
+{% block title %}{{ contact.name }}{% endblock %}
+{% block content %}
+<a class="btn btn-outline-secondary back-button" href="{{ url_for('contacts.overview') }}">{{ icon('arrow-left') }} Tornar a Contactes</a>
+<section class="panel workflow-panel contact-detail">
+<span class="person-avatar" aria-hidden="true">{{ icon('user-round') }}</span><h1>{{ contact.name }}</h1><p class="contact-code">{{ contact.code }}</p><p>Contacte de SeniorLife · Afegit el {{ contact.added_at | visit_time }}</p>
+{% if contact.mutual %}<form method="post" action="{{ url_for('messages.start', contact_id=contact.contact_id) }}">{{ start_form.hidden_tag() }}<button class="btn btn-primary" type="submit">{{ icon('message-circle') }} Escriure un missatge</button></form>
+{% else %}<p class="notice notice-info">Per enviar-vos missatges, cal que tots dos us hàgiu afegit.</p><p class="contact-code">Comparteix el teu codi: <strong>{{ me.code }}</strong></p>{% endif %}
+<details {% if remove_form.errors %}open{% endif %}><summary>{{ icon('user-minus') }} Eliminar contacte</summary><p>Deixaràs de poder enviar-li missatges. L'historial es conserva.</p>{{ errors(remove_form) }}<form method="post" action="{{ url_for('contacts.remove', contact_id=contact.contact_id) }}">{{ remove_form.hidden_tag() }}{{ check(remove_form.confirm) }}<button class="btn btn-danger" type="submit">{{ icon('user-minus') }} Confirmar l'eliminació</button></form></details>
+</section>
+{% endblock %}

@@ -1,5 +1,39 @@
 # SeniorLife — Arquitectura proposada de la V1
 
+**Contactes i Missatges autoritzats el 06/12/2026:** aquesta ampliació substitueix
+les exclusions socials històriques només per als dos mòduls. P4 CU5 i P10 W2/W3
+orienten la implementació; P8 no defineix missatges ni consentiment d'amistat.
+Adaptació explícita abans d'implementar: agenda direccional `Contact` entre
+pacients, amb parella única i baixa conservada. Només dues altes recíproques
+permeten iniciar/enviar missatges; no hi ha sol·licituds ni accés clínic implícit.
+La cerca exacta usa un codi aleatori estable de Patient, mai correu, telèfon o DNI.
+Es mostren només nom, pictograma i codi. W2 s'adapta als comptes de pacient:
+s'ometen filtres de família/sanitaris i videotrucada, fora de l'abast autoritzat.
+`Conversation` té dos pacients ordenats i únics; `Message` conserva emissor,
+text (1–2000 caràcters), instant UTC i lectura. Baixa no elimina converses ni
+missatges: els participants mantenen consulta i lectura, però l'enviament exigeix
+reciprocitat vigent. Serveis revaliden rol, propietat i participació en cada acció.
+GET no marca lectura; POST amb CSRF marca només missatges rebuts ja mostrats.
+Actualització HTML periòdica cada 15 s amb JavaScript, aturada en pestanya oculta,
+i botó Actualitzar com a alternativa sense JS; cap WebSocket ni servei extern.
+W3 conserva llista lateral i conversa a tablet/escriptori, apilades al mòbil.
+Migració additiva i seed separat després de les mostres clíniques, sense refer
+altes, lectures ni missatges d'una conversa ja existent. Sense dependències noves.
+
+La revisió `e6b07d9c231a` afegeix les tres taules amb FK restrictives,
+unicitat owner/peer i low/high, ordre low < high, CHECK de dates/text i índexs.
+`submission_key` identifica el formulari dins de conversa/emissor, amb unicitat
+i reintent idempotent. La identitat i els participants es deriven al servidor.
+El codi de Patient s'afegeix amb ADD COLUMN, backfill aleatori i índex únic:
+la columna admet NULL físicament per evitar reconstruir la taula pare SQLite,
+però la migració omple tots els pacients i el default ORM assigna cada codi nou.
+No es modifiquen columnes anteriors, assignacions, consentiments ni historial.
+Les consultes retornen diccionaris i els comandos fan una transacció amb rollback.
+Blueprints `/contacts` i `/messages`, formularis Flask-WTF i PRG 303 reutilitzen
+la factory i els errors existents. Lectura automàtica per POST després de mostrar
+la conversa; el mateix formulari és operatiu sense JavaScript. Polling HTML sobre
+les mateixes rutes autoritzades, sense API independent ni escriptures en GET.
+
 **Revisió P10 del 06/12/2026:** sense canvis d'UML, models, migracions,
 dependències ni serveis de negoci. S'afegeix GET `/medical-record`, protegit per
 `own_view`, amb redirecció a passos només per DRAFT i plantilla de consulta en

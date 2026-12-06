@@ -336,10 +336,17 @@ def test_home_cards_are_complete_semantic_links_without_nested_controls(client, 
     parser.feed(client.get("/").get_data(as_text=True))
     assert len(parser.cards) == 6
     active = [c for c in parser.cards if c["tag"] == "a"]
-    assert {c["attrs"]["href"] for c in active} == {"/health", "/medication", "/activities"}
+    assert {c["attrs"]["href"] for c in active} == {
+        "/health",
+        "/medication",
+        "/activities",
+        "/contacts",
+        "/messages",
+    }
     for card in active:
         assert (
-            card["attrs"].get("aria-label") in {"Salut", "Medicació", "Activitats"}
+            card["attrs"].get("aria-label")
+            in {"Salut", "Medicació", "Activitats", "Contactes", "Missatges"}
             and "h3" in card["children"]
             and "i" in card["children"]
             and "p" not in card["children"]  # Names/icons replace redundant descriptions.
@@ -347,7 +354,7 @@ def test_home_cards_are_complete_semantic_links_without_nested_controls(client, 
         assert not {"a", "button", "input"}.intersection(card["children"])
         assert "Disponible" not in card["text"] and "Obrir" not in card["text"]
     pending = [c for c in parser.cards if c["tag"] == "article"]
-    assert len(pending) == 3
+    assert len(pending) == 1 and "Videotrucades" in pending[0]["text"]
     assert all(
         c["attrs"].get("aria-disabled") == "true"
         and "href" not in c["attrs"]

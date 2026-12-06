@@ -29,6 +29,7 @@ def home():
         profile=profile,
         day=components()["medication"].daily_view(current_user.id, patient_id),
         activities=components()["activities"].upcoming(current_user.id, patient_id),
+        unread_messages=components()["social"].unread_count(current_user.id),
     )
 
 

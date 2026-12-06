@@ -6,8 +6,8 @@
 <section class="modules-section home-modules" aria-labelledby="modules-title">
 <h2 id="modules-title" class="visually-hidden">Què vols fer avui?</h2>
 <div class="module-grid">
-{{ module('Contactes','users-round') }}
-{{ module('Missatges','messages-square') }}
+{{ module('Contactes','users-round', url_for('contacts.overview')) }}
+{{ module('Missatges','messages-square', url_for('messages.overview')) }}
 {{ module('Videotrucades','video') }}
 {{ module('Salut','heart-pulse', url_for('medical_records.overview')) }}
 {{ module('Medicació','pill', url_for('medication.overview')) }}

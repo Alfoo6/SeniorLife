@@ -1,4 +1,6 @@
-from sqlalchemy import Boolean, CheckConstraint, ForeignKey
+import secrets
+
+from sqlalchemy import Boolean, CheckConstraint, ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from ..extensions import db
@@ -12,6 +14,13 @@ class Patient(db.Model):
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
+    contact_code: Mapped[str] = mapped_column(
+        String(15),
+        unique=True,
+        index=True,
+        nullable=True,
+        default=lambda: "SL-" + secrets.token_hex(6).upper(),
+    )
     user_id: Mapped[int] = mapped_column(ForeignKey("user.id"), unique=True)
     doctor_id: Mapped[int] = mapped_column(ForeignKey("user.id"))
     consent_granted: Mapped[bool] = mapped_column(

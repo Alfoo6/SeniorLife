@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% from 'components/form_macros.html' import field, check, errors %}
+{% block title %}Afegir contacte{% endblock %}
+{% block content %}
+<a class="btn btn-outline-secondary back-button" href="{{ url_for('contacts.overview') }}">{{ icon('arrow-left') }} Tornar a Contactes</a>
+<div class="page-heading"><h1>Afegir contacte</h1></div>
+<section class="panel workflow-panel">
+{{ errors(form) }}
+<form method="post">{{ form.hidden_tag() }}{{ field(form.code, 'Demana el codi a la persona que vols afegir. Exemple: SL-A1B2C3D4E5F6.', required=true, autocomplete='off') }}<button class="btn btn-primary" type="submit">{{ icon('search') }} Cercar persona</button></form>
+{% if searched %}
+{% if result %}<div class="contact-result"><span class="person-avatar" aria-hidden="true">{{ icon('user-round') }}</span><h2>{{ result.name }}</h2><p>{{ result.code }}</p>
+{% if result.added %}<p>Ja és als teus contactes.</p><a class="btn btn-outline-secondary" href="{{ url_for('contacts.overview') }}">Veure els contactes</a>
+{% else %}{{ errors(add_form) }}<form method="post" action="{{ url_for('contacts.add') }}">{{ add_form.hidden_tag() }}{{ check(add_form.confirm) }}<button class="btn btn-primary" type="submit">{{ icon('user-plus') }} Confirmar i afegir</button></form>{% endif %}</div>
+{% else %}<div class="notice notice-info" role="status">No hem trobat cap altra persona amb aquest codi. Revisa'l i torna-ho a provar.</div>{% endif %}
+{% endif %}
+</section>
+<p class="contact-code">El meu codi SeniorLife: <strong>{{ me.code }}</strong></p>
+<p class="field-hint">Per enviar-vos missatges, cal que tots dos us hàgiu afegit. No es comparteixen dades de salut.</p>
+{% endblock %}

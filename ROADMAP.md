@@ -1,5 +1,13 @@
 # SeniorLife — Pla d'implementació incremental
 
+**Autorització vigent del 06/12/2026:** ampliació completa de Contactes i
+Missatges segons SPEC §10, amb verificació funcional, seguretat, persistència,
+migracions, seed i revisió visual. Substitueix el tancament social provisional
+anterior. Videotrucades continua pendent. Sense commits/push ni altres ampliacions.
+
+**Resultat:** ampliació completada i comprovada; funcionalitats, models i decisions
+a SPEC §10 i ARCHITECTURE. Evidència detallada d'aquesta iteració a §10.11.
+
 **Revisió humana del 05/12/2026:** Activitats aprovada satisfactòriament.
 Desenvolupament funcional tancat provisionalment. Autoritzada només la comprovació
 de distribució de §10.7, sense iniciar l'auditoria final ni fer commit/push.
@@ -676,3 +684,94 @@ Còpia de seguretat abans del reinici; les **166 files** de les dues bases local
 es conserven exactament. Servidor anterior identificat i aturat, una única demo
 al port **5000**, amb la mateixa base i sense reloader. Sense dependències noves,
 refactoritzacions, commits ni push. Pendent de revisió humana.
+
+### 10.11 Contactes i Missatges — 06/12/2026
+
+**Abast i fonts:** ampliació explícita dels dos mòduls, substituint les exclusions
+històriques; sense altres ampliacions, commits ni push. Consultats AGENTS,
+SPEC, ARCHITECTURE, ROADMAP i originals de requisits/casos/diagrames; P4 cas 5,
+P8 i inspecció visual de P10 W1/W2/W3. Originals i releases intactes.
+
+**Implementació:** cinc targetes d'Inici funcionals, amb Videotrucades pendent.
+Contactes amb agenda pròpia, cerca per nom/codi, detall, descoberta exacta per
+codi aleatori, alta/baixa confirmades i enllaç al xat. Missatges amb llista de
+converses, últim text/data, no llegits, inici des dels dos mòduls, text multilinea,
+historial cronològic persistent, enviats/rebuts, lectura i formulari gran.
+El resum existent d'Inici integra només el nombre real de missatges nous.
+
+**Models i decisions:** Contact direccional amb baixa conservada; Conversation
+única per parella ordenada de pacients; Message amb emissor, text, UTC, lectura
+i clau de reintent. Patient rep codi social estable. Només nom/pictograma/codi
+són visibles als contactes. Dues altes recíproques són necessàries per iniciar
+i enviar; eliminar impedeix nous enviaments als dos costats i conserva l'historial.
+No hi ha permisos mèdics implícits ni sistema nou de sol·licituds. S'adapten els
+filtres família/sanitaris de W2 a l'abast entre pacients, sense inventar actors.
+
+**Actualització i seguretat:** polling HTML de 15 segons en pestanya visible,
+amb Actualitzar com a alternativa i lectura manual sense JS. Es conserven
+esborrany/focus; errors de xarxa mostren ajuda i tornar a la pestanya reprèn
+la consulta. GET no modifica dades. La lectura és POST amb CSRF i límit a l'últim
+id mostrat; no afecta missatges nous arribats després del snapshot. Serveis
+recarreguen actor/rol i comproven propietat, participació i reciprocitat.
+Manipular identificadors o camps HTTP no concedeix accés. Text de 1–2000
+caràcters, validat i escapat; UQ/FK/CHECK i una transacció per comando.
+
+**Migració i preservació:** revisió incremental e6b07d9c231a després de
+ca0e578fe714. ADD COLUMN/backfill/índex únic evita reconstruir Patient i les seves
+referències clíniques. Migracions sobre base nova i existent, downgrade/upgrade,
+`db check` sense divergències i FK check buit. Provada també sobre còpies de les
+tres bases locals: les 163 files anteriors (126 de la demo, 36 ordinàries i una
+a l'altra base), amb totes les columnes de negoci, es conserven.
+Només s'ha migrat la demo activa; les altres bases originals romanen intactes.
+
+**Seed:** sis pacients existents, 18 contactes, nou converses i 27 missatges,
+amb respostes, dates, lectures i pendents. S'executa després de les mostres
+clíniques al runner i CLI. Només inicialitza parelles/converses absents; no refà
+baixes ni omple de nou un historial existent. Proves de textos editats,
+lectures, baixes, rellotge avançat i rollback. Repetir els tres seeds dues vegades
+sobre la demo final conserva exactament totes les files.
+
+**Verificació tècnica:** 30 proves noves (12 unitàries i 18 d'integració).
+Suite completa amb cobertura: `pytest --cov=src/app --cov-report=term-missing
+-q --tb=short`, **240 passed, 98%** (2318 instruccions, 50 no cobertes), **272,92 s**.
+Inclou intercanvi entre comptes, reintents, límits/Unicode/XSS, confirmacions,
+lectures amb arribada posterior, autorització creuada, rol mèdic, CSRF, identitats
+injectades, integritat, persistència entre factories, migracions i seed.
+Dues comprovacions antigues de tres targetes s'han adaptat a cinc, conservant
+els controls semàntics i l'absència de controls niats. Verificació addicional del
+refresc canònic després d'un formulari invàlid: **1 passed**. Ruff correcte,
+Ruff format **104 files already formatted**, pip check correcte i diff check net.
+
+**Revisió visual real:** Edge headless, **67 captures**, amb 1280×900,
+820×1180 i 390×844, incloent Inici, Contactes/cerca/buits/detall/confirmació,
+Missatges/llista/nova conversa/xat/errors i regressió de Salut, Medicació,
+Activitats, Perfil i Avisos. Sense desbordament horitzontal ni errors JS.
+Controls comprovats d'almenys 48 px, barra fixa dins del viewport, teclat/focus
+i text al 200%. Intercanvi amb dos contextos autenticats independents,
+recepció sense recàrrega, lectura, esborrany conservat, baixa/reincorporació,
+ús sense JS, canvi de conversa amb Enter i fallada/recuperació de xarxa.
+Pestanya oculta: polling aturat i represa immediata en tornar.
+
+Es corregeix el selector de converses a 48 px. En la revisió dels errors es
+detecta que el refresc provava GET sobre la ruta POST /send; ara sempre usa
+la URL canònica de consulta. Pantalles afectades repetides a tres amplades,
+entrada invàlida conservada, estat coherent sense JS i vermell existent de la
+paleta verificat per a l'eliminació. Captures/JSON/logs a tmp/contacts-review.
+Sense certificació WCAG ni prova en dispositius físics.
+
+**Demo final i reinici real:** proves de mutació només en bases aïllades.
+La instància de proves s'ha reiniciat com a procés: les seves **171 files**
+(inclosos missatges escrits, codis i lectures) es conserven íntegrament.
+Després s'ha restaurat la base original de revisió, amb backup previ, migració
+i seed additius. Quatre comptes pacient/metge comprovats per HTTP real, sense
+alteracions en les lectures. Una única instància del runner existent al port
+**5000**, sense reloader ni altres demos als ports 5001/5002.
+
+**Límits i recorregut:** només pacients, missatges individuals de text i refresc
+periòdic; sense adjunts, veu, push, WebSockets o serveis externs. Videotrucades
+segueix «Pròximament». Inicia sessió amb pacient A, obre Contactes → Pere Vidal
+→ Escriure un missatge; respon amb pacient B en una finestra privada i comprova
+lectura/Inici. Afegir contacte usa el codi visible a l'agenda de l'altre compte;
+la reciprocitat habilita l'enviament. La baixa conserva la conversa. Mateixes
+credencials fictícies del README, que només actualitza la frase descriptiva.
+Sense dependències noves ni regressions conegudes; cap commit ni push.

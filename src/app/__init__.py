@@ -24,6 +24,7 @@ from .services.monitoring import MonitoringService
 from .services.notifications import InAppNotificationStrategy
 from .services.profile import ProfileService
 from .services.queries import QueryService
+from .services.social import SocialService
 from .services.visits import VisitService
 from .simulators.manual_wearable import ManualWearableSimulator
 
@@ -61,6 +62,7 @@ def create_app(config=None, *, clock=None) -> Flask:
         "queries": QueryService(sessions),
         "visits": VisitService(sessions, app_clock),
         "activities": ActivityService(sessions, app_clock),
+        "social": SocialService(sessions, app_clock),
     }
 
     @login_manager.user_loader
@@ -83,11 +85,13 @@ def create_app(config=None, *, clock=None) -> Flask:
     from .controllers import (
         activities,
         auth,
+        contacts,
         core,
         health,
         medical,
         medical_records,
         medication,
+        messages,
         visits,
     )
 
@@ -99,6 +103,8 @@ def create_app(config=None, *, clock=None) -> Flask:
     app.register_blueprint(visits.bp)
     app.register_blueprint(health.bp)
     app.register_blueprint(activities.bp)
+    app.register_blueprint(contacts.bp)
+    app.register_blueprint(messages.bp)
 
     @app.template_filter("local_time")
     def local_time(value):

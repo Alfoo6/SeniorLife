@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Contactes{% endblock %}
+{% block content %}
+<a class="btn btn-outline-secondary back-button" href="{{ url_for('core.home') }}">{{ icon('arrow-left') }} Tornar a Inici</a>
+<div class="page-heading social-heading"><h1>Els meus contactes</h1><a class="btn btn-primary" href="{{ url_for('contacts.find') }}">{{ icon('user-plus') }} Afegir contacte</a></div>
+<p class="contact-code">El meu codi SeniorLife: <strong>{{ view.me.code }}</strong></p>
+<section class="panel workflow-panel">
+<form method="get" class="group-search" role="search"><div><label class="form-label" for="contact-query">Cercar un contacte</label><input id="contact-query" class="form-control" type="search" name="q" value="{{ query }}" maxlength="120" placeholder="Nom o codi"></div><button class="btn btn-primary" type="submit">{{ icon('search') }} Cercar</button></form>
+{% if query %}<a class="btn btn-outline-secondary social-clear" href="{{ url_for('contacts.overview') }}">{{ icon('x') }} Netejar la cerca</a>{% endif %}
+<div class="contact-list">
+{% for c in view.contacts %}<a class="contact-row" href="{{ url_for('contacts.detail', contact_id=c.contact_id) }}"><span class="person-avatar" aria-hidden="true">{{ icon('user-round') }}</span><div><h2>{{ c.name }}</h2><p>{{ c.code }}</p></div><span class="contact-action">Veure contacte {{ icon('arrow-right') }}</span></a>
+{% else %}<div class="group-empty">{{ icon('users-round') }}<h2>{{ 'No hem trobat cap contacte' if query else 'Encara no tens contactes' }}</h2><p>{{ 'Prova un altre nom o neteja la cerca.' if query else 'Demana el codi SeniorLife a una persona que coneguis.' }}</p>{% if not query %}<a class="btn btn-primary" href="{{ url_for('contacts.find') }}">{{ icon('user-plus') }} Afegir contacte</a>{% endif %}</div>{% endfor %}
+</div></section>
+{% endblock %}

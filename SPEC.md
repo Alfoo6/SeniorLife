@@ -1,5 +1,9 @@
 # SeniorLife — Especificació funcional V1
 
+**Abast vigent del 06/12/2026:** Contactes i Missatges queden autoritzats segons
+§10; aquesta instrucció substitueix les exclusions històriques corresponents.
+Cinc targetes d'Inici són funcionals. Només Videotrucades manté «Pròximament».
+
 **Revisió P10 autoritzada el 06/12/2026:** ajustos de navegació, Salut, perfil i
 dades fictícies, descrits a §9. Aquesta autorització substitueix el tancament
 provisional anterior només per a aquesta iteració. Sense commits/push.
@@ -302,3 +306,30 @@ Fonts: P10 W1/W6/W7/W14/W16, DCUS CU1/CU2 i seqüències P7; sense canvis als
 originals, models, migracions, serveis de negoci ni dependències. Activitats,
 grups i login es conserven, excepte la navegació global de les pàgines amb sessió.
 Contactes, Missatges i Videotrucades continuen fora d'abast. Resultats a ROADMAP §10.9.
+
+## 10. Contactes i Missatges — 06/12/2026
+
+Fonts: P4 cas 5 (enviar missatges), xarxa personal de P8 i P10 W1/W2/W3.
+Els originals no especifiquen consentiment social ni persistència del xat;
+les decisions següents concreten l'encàrrec actual, sense modificar els originals.
+W2 s'adapta als comptes de pacient existents: no s'inventen comptes de familiars
+ni contactes sanitaris, categories, dades públiques o funcions de videotrucada.
+
+| Criteri | Comportament verificable |
+| --- | --- |
+| CA-S-01 | Inici manté sis targetes completes: Contactes, Missatges, Salut, Medicació i Activitats actives, Videotrucades pendent. El resum existent mostra el nombre real de missatges no llegits quan n'hi ha. |
+| CA-S-02 | Agenda pròpia amb nom, pictograma, codi i cerca literal per nom/codi amb accents. Detall amb data d'alta i accés al xat. Estats buits amb acció clara. |
+| CA-S-03 | Cerca exacta per codi SeniorLife aleatori i estable, disponible a Contactes. No cerca per correu/telèfon ni publica un directori; només retorna nom i codi d'un altre pacient. Alta confirmada, sense duplicats ni autocontactes. |
+| CA-S-04 | Cada alta afecta només l'agenda pròpia. Calen dues altes recíproques per iniciar/enviar missatges. Baixa confirmada i idempotent; es conserva com a baixa perquè el seed no la desfaci. No dona permisos clínics. |
+| CA-S-05 | Una conversa per parella, accessible només als dos pacients participants. Llista amb nom/pictograma, últim text, data i recompte no llegit. Nova conversa des de Contactes o Missatges. |
+| CA-S-06 | Text de 1–2000 caràcters, sense missatges buits ni NUL; multilinea i Unicode conservats. Escapat HTML. Historial ordenat per instant i id; enviats/rebuts diferenciats i lectura visible. Reenviar el mateix formulari no duplica el missatge. |
+| CA-S-07 | GET no modifica lectures. POST amb CSRF marca només missatges rebuts fins a l'últim id mostrat; no marca els arribats després del snapshot ni reescriu lectures anteriors. |
+| CA-S-08 | HTML actualitzat cada 15 segons en pestanya visible; es conserva l'esborrany i el focus. Botó Actualitzar i lectura manual sense JS. Errors de xarxa comprensibles. No hi ha infraestructura en temps real. |
+| CA-S-09 | Baixa conserva converses/historial per als participants i n'impedeix nous enviaments als dos costats. Tornar a afegir recupera la mateixa conversa si hi ha reciprocitat. |
+| CA-S-10 | Rols, propietat, participació i reciprocitat es revaliden al servei amb identitat persistent. Recursos aliens/inexistents: 404 equivalent; rol mèdic: 403. Identitats injectades al POST es rebutgen. CSRF, FK, CHECK, unicitat i transaccions. |
+| CA-S-11 | Migració incremental sobre bases noves/existents, sense canviar columnes ni files mèdiques anteriors. Seed social additiu després del seed clínic: sis pacients reutilitzats, 18 contactes, nou converses i 27 missatges inicials; no refà baixes, textos ni lectures. |
+| CA-S-12 | Paleta, components, català i navegació fixa conservats. Escriptori/tablet amb llista lateral; mòbil amb selector plegable. Controls grans, focus visible, teclat i text ampliat verificats. |
+
+Només missatgeria individual entre pacients, independent de l'estat del registre
+mèdic. Sense grups de xat, adjunts, veu, trucades, push, serveis externs ni
+dependències noves. Arquitectura i adaptacions a ARCHITECTURE; evidència a ROADMAP.

@@ -15,7 +15,7 @@ La documentació de les entregues està organitzada per preguntes a `docs/`:
 | P11 · Prototip funcional | [Codi de l’aplicació](src/app/) i [tests](tests/) |
 
 Prototip universitari d’Enginyeria del Programari · UAB · Gonzalo & Co.
-Acompanyament quotidià: salut, medicació, visites, seguiment cardíac simulat i grups amb activitats.
+Acompanyament quotidià: salut, medicació, activitats, contactes i missatges entre pacients.
 
 ## Iniciar la demo
 

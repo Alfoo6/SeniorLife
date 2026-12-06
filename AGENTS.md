@@ -1,5 +1,10 @@
 # SeniorLife: normes de desenvolupament
 
+**Autorització vigent del 06/12/2026:** completar Contactes i Missatges entre
+pacients, persistència, integració i verificació completa segons SPEC §10.
+Substitueix les exclusions antigues d'aquests dos mòduls i els límits de subfase.
+Videotrucades segueix «Pròximament». Sense commits/push ni altres ampliacions.
+
 **Simplificació visual autoritzada el 05/12/2026:** Inici mostra salutació breu,
 sis targetes sense descripcions i després un resum compacte. Revisió de textos i
 presentació de pacient/metge, sense backend, models, regles ni funcionalitats noves.

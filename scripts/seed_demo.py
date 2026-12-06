@@ -146,9 +146,11 @@ def seed_demo(sessions, clock):
 
 if __name__ == "__main__":
     from .seed_clinical import seed_clinical_samples
+    from .seed_social import seed_social
 
     app = create_app()
     services = app.extensions["seniorlife"]
     count = seed_demo(services["sessions"], services["clock"])
     count += seed_clinical_samples(services["sessions"], services["clock"])
+    seed_social(services["sessions"], services["clock"])
     print(f"Demo preparada: {count} comptes nous. Les dades existents es conserven.")

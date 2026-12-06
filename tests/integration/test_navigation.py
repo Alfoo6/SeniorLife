@@ -20,7 +20,8 @@ def test_six_entries_and_common_navigation(client, login, account):
             "Activitats",
         ):
             assert f"<h3>{title}</h3>" in text
-        assert text.count("Pròximament") == 3
+        assert text.count("Pròximament") == 1
+        assert 'href="/contacts"' in text and 'href="/messages"' in text
         assert 'href="/activities"' in text
         assert 'href="/medication"' in text and 'href="/health"' in text
         assert "El teu dia" in text

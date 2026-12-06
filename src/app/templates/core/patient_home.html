@@ -1,7 +1,8 @@
 {% extends 'core/home.html' %}
 {% block daily_section %}
-<section class="panel day-summary" id="day-summary" aria-labelledby="day-title" data-visits-url="{{ url_for('medical_records.overview') }}" {% if not day.total and not day.upcoming and not activities %}hidden{% endif %}>
+<section class="panel day-summary" id="day-summary" aria-labelledby="day-title" data-visits-url="{{ url_for('medical_records.overview') }}" {% if not day.total and not day.upcoming and not activities and not unread_messages %}hidden{% endif %}>
   <h2 id="day-title">El teu dia</h2>
+  {% if unread_messages %}<a class="day-summary-row" href="{{ url_for('messages.overview') }}">{{ icon('messages-square') }}<div><strong>{{ unread_messages }} {{ 'missatge nou' if unread_messages == 1 else 'missatges nous' }}</strong></div>{{ icon('arrow-right') }}</a>{% endif %}
   {% if day.total or day.upcoming %}
   <a class="day-summary-row" href="{{ url_for('medication.overview') }}">{{ icon('pill') }}<div><strong>Medicació{% if day.total %} · {{ day.taken }} de {{ day.total }} preses fetes{% endif %}</strong>
   {% if day.pending %}<span>{{ day.pending }} {{ 'presa pendent' if day.pending == 1 else 'preses pendents' }} de marcar.</span>{% endif %}
