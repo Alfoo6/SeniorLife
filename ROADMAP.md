@@ -579,3 +579,71 @@ lectures visuals: sense canvis. Cap modificació de Python de l'aplicació, mode
 controladors, serveis, formularis, dependències, migracions ni scripts de seed.
 README es manté breu i intacte. Sense commits/push. Preparat per revisió humana;
 la publicació a GitHub continua pendent de confirmació.
+
+### 10.9 Revisió P10 de navegació, Salut, perfil i dades demo — 06/12/2026
+
+**Autorització i fonts:** petició de l'equip del 06/12; consulta de README,
+SPEC/ARCHITECTURE/ROADMAP, originals P1–P7, classes P8/P9 i inspecció visual de
+P10 W1/W6/W7/W14/W16. Les fonts originals queden intactes. L'iteració no inicia
+l'auditoria final ni autoritza commits/push. Criteris actuals a SPEC §9.
+
+**Canvis:** barra inferior fixa a totes les amplades amb reserva d'altura real i
+àrea segura; focus de teclat visible per damunt de la barra. Capçalera del pacient
+sense «Espai personal». Salut amb quatre targetes grans i rellotge plegat, amb
+mesures, historial, seguiment i consentiment conservats. Perfil pacient de consulta,
+edició explícita, targetes de registre/Configuració/privacitat/sortida i accés
+directe al registre en tots els estats. Perfil metge igual, sense accés redundant
+a l'àrea mèdica. Medicació conserva preses i regles, amb pictograma i noms
+inventats a les dades noves. Inici, Activitats/grups i login conserven el disseny,
+excepte els ajustos globals de navegació amb sessió. No hi ha funcions socials noves.
+
+**Dades:** seed clínic additiu, executat pel runner i CLI, amb quatre comptes nous
+C–F, dos per metge; C/D validats, E en revisió i F pendent de proves. C té tres
+horaris i mitja unitat; D combina dos tractaments amb unitats/horaris diferents.
+Les propostes E/F són només de revisió mèdica. Cada metge rep quatre peticions i
+dues alertes pendents noves, originades en mesures persistides. Simulador,
+AlertService, Factory i Strategy reutilitzats. Historial de consentiment fictici
+de les mostres noves, amb retirada i seguiment actual aturat. Cap registre,
+tractament, consentiment, decisió ni historial anterior es reescriu.
+
+**Tests:** 23 proves específiques inicials correctes. La primera suite completa
+dona 209 correctes i una comprovació obsoleta de l'antic enllaç Perfil→Salut;
+s'actualitza per exigir l'accés directe i el tractament aprovat. Regressió final:
+`pytest --cov=src/app --cov-report=term-missing -q --tb=short`, **210 passed,
+98%** (2002 instruccions, 48 no cobertes), **196,04 s**. Ruff correcte, format
+**95 files already formatted**, `pip check` sense incompatibilitats i
+`git diff --check` sense errors. Les noves proves cobreixen modes de perfil,
+quatre estats del registre, permisos, GET sense canvis, denegació d'edició,
+persistència de tasques, preservació completa de files, retirades/revisions,
+programació posterior, idempotència amb rellotge avançat i rollback transaccional.
+
+**UI real:** Edge headless sobre la mateixa demo, **54 combinacions pantalla/mida**
+a 1280×900, 820×1180 i 390×844, amb captures addicionals de rellotge desplegat.
+Inclou Inici, Salut, Medicació, Perfil, Avisos, registre validat/esborrany/revisió/
+proves, petició de visita, Activitats i Inici/Avisos/Perfil dels dos metges.
+Comprovats clics i Enter del rellotge, consentiment visible, configuració/privacitat
+amb ancestres desplegats, edició, error de validació, cancel·lació i desat de les
+mateixes dades sense alterar la demo. Sense desbordaments horitzontals, errors JS
+ni controls d'acció verificats per sota de 48 px. Barra dins del viewport a inici,
+meitat i final de cada pantalla; últim contingut/peu desplaçables per sobre seu.
+
+La prova de text al 200% detecta desbordament de la capçalera i targetes massa
+estretes: capçalera adaptable i graella amb reflow a una columna en aquest cas.
+També es corregeix l'ocultació de l'enllaç «Salta al contingut» amb text ampliat.
+La comprovació addicional amb Tab detecta controls sota la barra: s'afegeix el
+desplaçament de focus i es repeteixen Salut/Perfil a les tres amplades, sense
+cap control enfocat ocult. Captures finals i informes a tmp/p10-review-ui.
+
+**Demo i preservació:** còpia de seguretat de les bases locals abans del reinici;
+comparació de les **96 files anteriors**, totes conservades. Base ordinària
+intacta; base de revisió ampliada amb 8 comptes, 6 pacients, 6 registres,
+6 prescripcions, 9 mesures, 6 alertes i 15 visites totals. Reexecutar els dos
+seeds dues vegades no canvia cap fila; FK check buit. Servidor anterior identificat
+i aturat; una única demo al port **5000**, amb la mateixa base i sense reloader.
+
+**Límits:** noms antics persistits conservats per preservar historial; no es
+renoven dates de mostra passades. Configuració només agrupa funcions existents;
+no s'inventen preferències generals. Nucli cardíac simulat, sense constants noves
+ni dispositius/serveis externs. Sense prova en dispositius físics ni certificació
+WCAG. README només amplia les credencials d'exemple. Cap dependència, migració,
+canvi de model, commit o push. Pendent de revisió humana.

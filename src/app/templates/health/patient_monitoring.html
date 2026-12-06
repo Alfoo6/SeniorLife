@@ -1,5 +1,6 @@
-<section class="panel workflow-panel daily-panel" id="monitoring">
-  <div class="watch-heading"><span class="intro-icon">{{ icon('watch') }}</span><div><h2>El meu rellotge</h2><p>Rellotge simulat · {{ 'Connectat' if view.device and view.device.connected else 'Desconnectat' }}</p></div></div>
+<details class="panel workflow-panel watch-panel" id="monitoring">
+  <summary class="watch-heading"><span class="module-icon">{{ icon('watch') }}</span><span><strong>El meu rellotge</strong><span>Simulat · {{ 'Connectat' if view.device and view.device.connected else 'Desconnectat' }} · Seguiment {{ 'activat' if view.monitoring_active else 'aturat' }}</span></span>{{ icon('chevron-down') }}</summary>
+  <div class="watch-content">
   <p>{{ 'El seguiment està activat.' if view.monitoring_active else 'El seguiment està aturat.' }} Dades simulades, sense rellotge real.</p>
   {% if view.measurements %}{% set m = view.measurements[0] %}
   <a class="measurement-card" href="{{ url_for('health.history') }}"><span class="module-icon">{{ icon('heart-pulse') }}</span><div><h3>Freqüència cardíaca</h3><p class="measurement-value">{{ '%g' | format(m.value) }} <span>bpm</span></p><p>Última mesura simulada · {{ m.at | visit_time }}</p></div>{{ icon('arrow-right') }}</a>
@@ -13,4 +14,5 @@
   <p><strong>{{ 'Has donat permís.' if view.consent_granted else 'Encara no has donat permís.' }}</strong> Donar permís no activa el seguiment: després has de prémer «Activar el seguiment».</p>
   <form method="post" action="{{ url_for('health.state', operation='consent') }}">{{ state_form.hidden_tag() }}<input type="hidden" name="state" value="{{ 'no' if view.consent_granted else 'yes' }}"><button class="btn btn-outline-secondary">{{ 'Retirar el meu permís' if view.consent_granted else 'Donar permís per al seguiment' }}</button></form>
   </details>
-</section>
+  </div>
+</details>

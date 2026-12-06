@@ -26,7 +26,7 @@ def state(operation):
         service.set_active(current_user.id, view["patient_id"], enabled)
         message = "Seguiment activat." if enabled else "Seguiment aturat."
     flash(message, "success")
-    return redirect(url_for("medical_records.overview"), code=303)
+    return redirect(url_for("medical_records.overview", _anchor="monitoring"), code=303)
 
 
 @bp.get("/health/history")

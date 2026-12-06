@@ -3,6 +3,35 @@ document.addEventListener('DOMContentLoaded', () => {
   const errorSummary = document.querySelector('.notice-error[tabindex]');
   if (errorSummary) errorSummary.focus();
   showNextVisit();
+  revealHashTarget();
+  const navigation = document.querySelector('.main-navigation');
+  if (navigation && window.ResizeObserver) {
+    new ResizeObserver(() => {
+      document.documentElement.style.setProperty('--navigation-height', `${navigation.getBoundingClientRect().height}px`);
+    }).observe(navigation);
+  }
+});
+
+// Anchors into collapsed panels reveal the existing controls.
+function revealHashTarget() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (!target) return;
+  for (let node = target; node; node = node.parentElement) {
+    if (node.tagName === 'DETAILS') node.open = true;
+  }
+  target.scrollIntoView();
+}
+window.addEventListener('hashchange', revealHashTarget);
+
+// Keep keyboard focus clear of the fixed navigation, also midway through a page.
+document.addEventListener('focusin', event => {
+  const navigation = document.querySelector('.main-navigation');
+  const target = event.target;
+  if (!navigation || !(target instanceof HTMLElement) || navigation.contains(target) || target.id === 'main') return;
+  const bounds = target.getBoundingClientRect();
+  if (bounds.bottom > navigation.getBoundingClientRect().top - 12 || bounds.top < 0) {
+    target.scrollIntoView({ block: 'center', behavior: 'instant' });
+  }
 });
 
 async function showNextVisit() {

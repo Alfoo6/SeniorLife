@@ -393,7 +393,7 @@ def test_http_patient_doctor_flow_csrf_and_notice_aggregation(client, login, ser
     clock.value += timedelta(days=1)
     notices = client.get("/notices").get_data(as_text=True)
     for content in (
-        "Tractament Demo B",
+        "Lunèvia (fictici)",
         "Visita confirmada",
         "Pendent de revisió",
         "Mesura simulada",
@@ -429,7 +429,7 @@ def test_http_patient_doctor_flow_csrf_and_notice_aggregation(client, login, ser
     assert "Pere Vidal" not in client.get("/notices").get_data(as_text=True)
     assert post(client, "/logout", source="/profile").status_code == 303
     login("pacient.a")
-    assert "Tractament Demo B" not in client.get("/notices").get_data(as_text=True)
+    assert "Lunèvia (fictici)" not in client.get("/notices").get_data(as_text=True)
     assert "Encara no hi ha mesures" in client.get("/health").get_data(as_text=True)
 
 

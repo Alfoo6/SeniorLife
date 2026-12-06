@@ -1,0 +1,6 @@
+{% from 'medical_records/summary.html' import record_summary %}
+{% if view.record.status != 'VALIDATED' %}<p>Hem rebut les teves dades. El teu metge se n’ocupa.</p>{% endif %}
+{{ record_summary(view) }}
+{% if view.record.tests_request %}<div class="notice"><div><strong>Informació que et demana el metge</strong><p class="clinical-text">{{ view.record.tests_request }}</p>{% if view.record.tests_results %}<p class="clinical-text">{{ view.record.tests_results }}</p>{% endif %}</div></div>{% endif %}
+{% if view.visits %}<h3>Les teves visites</h3>{% for visit in view.visits %}<p>Videoconsulta simulada · <time data-day-visit data-visit-status="{{ visit.status }}" data-visit-section="medical-record" datetime="{{ visit.at.isoformat() }}">{{ visit.at | visit_time }}</time> · {{ 'Completada' if visit.status == 'COMPLETED' else 'Programada' }}</p>{% endfor %}{% endif %}
+{% if view.record.status == 'VALIDATED' %}<h3>Tractament aprovat</h3>{% for p in view.prescriptions %}<article class="treatment-row"><h3>{{ p.name }}</h3><p>{{ p.dose | int if p.dose == p.dose | int else p.dose }} {{ p.dose_unit }} · {{ p.hours }}</p></article>{% else %}<p>No tens cap tractament actiu.</p>{% endfor %}{% endif %}

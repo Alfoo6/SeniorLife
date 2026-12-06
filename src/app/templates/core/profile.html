@@ -3,14 +3,34 @@
 {% block title %}El meu perfil{% endblock %}
 {% block content %}
 <div class="page-heading"><h1>El meu perfil</h1></div>
-<div class="profile-layout"><aside class="panel identity-panel"><span class="avatar">{{ icon('user-round') }}</span><h2>{{ profile.account.name }}</h2><span class="role-chip">{{ 'Metge' if profile.account.role == 'DOCTOR' else 'Pacient' }}</span><hr><p class="field-hint">Correu del compte</p><p class="account-email">{{ profile.account.email }}</p>{% if profile.doctor_name %}<p class="field-hint">Metge assignat</p><p>{{ profile.doctor_name }}</p>{% endif %}<p class="identity-hint">El correu, el rol i l'assignació mèdica no es poden modificar.</p>
-<form method="post" action="{{ url_for('auth.logout') }}">{{ logout_form.hidden_tag() }}<button class="btn btn-outline-secondary w-100" type="submit">{{ icon('log-out') }} Tancar sessió</button></form></aside>
+<div class="profile-layout"><aside class="panel identity-panel"><span class="avatar">{{ icon('user-round') }}</span><h2>{{ profile.account.name }}</h2><span class="role-chip">{{ 'Metge' if profile.account.role == 'DOCTOR' else 'Pacient' }}</span><hr>
+{% if editing %}<p class="field-hint">Correu del compte</p><p class="account-email">{{ profile.account.email }}</p>{% endif %}
+{% if profile.doctor_name %}<p class="field-hint">Metge assignat</p><p>{{ profile.doctor_name }}</p>{% endif %}
+{% if editing %}<p class="identity-hint">El correu, el rol i l'assignació mèdica no es poden modificar.</p>{% endif %}
+{% if profile.account.role == 'DOCTOR' %}<form method="post" action="{{ url_for('auth.logout') }}">{{ logout_form.hidden_tag() }}<button class="btn btn-outline-secondary w-100" type="submit">{{ icon('log-out') }} Tancar sessió</button></form>{% endif %}</aside>
 <section class="panel profile-panel" aria-labelledby="data-title"><h2 id="data-title">Les meves dades</h2>{{ errors(form) }}
-{% if profile.account.role == 'PATIENT' %}<a class="text-link" href="{{ url_for('medical_records.overview', _anchor='medical-record') }}">{{ icon('clipboard-pen') }} El meu registre mèdic</a>{% else %}<a class="text-link" href="{{ url_for('medical.dashboard') }}">{{ icon('stethoscope') }} Obrir àrea mèdica</a>{% endif %}
+{% if editing %}
 <form method="post" novalidate>{{ form.hidden_tag() }}
 {{ field(form.name, '', true, 'name') }}
 {{ field(form.phone, 'De 9 a 15 dígits. Pots afegir + al principi.' ~ (' Obligatori per al metge.' if profile.account.role == 'DOCTOR' else ' Opcional.'), profile.account.role == 'DOCTOR', 'tel', 'tel') }}
 {% if profile.account.role == 'PATIENT' %}{{ field(form.birth_date, 'Opcional. No pot ser una data futura.') }}{% endif %}
 <div class="form-actions"><button class="btn btn-primary" type="submit">{{ icon('check') }} Desar els canvis</button><a class="btn btn-outline-secondary" href="{{ url_for('core.profile') }}">Cancel·lar</a></div></form>
+{% else %}
+<dl class="profile-data">
+  <div><dt>{{ icon('user-round') }} Nom</dt><dd>{{ profile.data.name }}</dd></div>
+  <div><dt>{{ icon('calendar') }} Data de naixement</dt><dd>{{ profile.data.birth_date.strftime('%d/%m/%Y') if profile.data.birth_date else 'Sense indicar' }}</dd></div>
+  <div><dt>{{ icon('phone') }} Telèfon</dt><dd>{{ profile.data.phone or 'Sense indicar' }}</dd></div>
+  <div><dt>{{ icon('mail') }} Correu electrònic</dt><dd>{{ profile.account.email }}</dd></div>
+</dl>
+<a class="btn btn-primary" href="{{ url_for('core.profile', edit=1) }}">{{ icon('pencil') }} Editar perfil</a>
+{% endif %}
 </section></div>
+{% if profile.account.role == 'PATIENT' %}
+<div class="profile-actions" aria-label="Opcions del perfil">
+  <a class="panel profile-action" href="{{ url_for('medical_records.detail') }}">{{ icon('clipboard-pen') }}<span>El meu registre mèdic</span></a>
+  <details class="panel profile-settings"><summary class="profile-action">{{ icon('settings') }}<span>Configuració</span></summary><div class="settings-content"><a class="btn btn-outline-secondary" href="{{ url_for('medical_records.overview', _anchor='monitoring') }}">{{ icon('watch') }} Seguiment del rellotge</a></div></details>
+  <a class="panel profile-action" href="{{ url_for('medical_records.overview', _anchor='privacy') }}">{{ icon('shield-check') }}<span>Privacitat i permisos</span></a>
+  <form method="post" action="{{ url_for('auth.logout') }}">{{ logout_form.hidden_tag() }}<button class="panel profile-action" type="submit">{{ icon('log-out') }}<span>Tancar sessió</span></button></form>
+</div>
+{% endif %}
 {% endblock %}

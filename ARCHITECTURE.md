@@ -1,5 +1,29 @@
 # SeniorLife — Arquitectura proposada de la V1
 
+**Revisió P10 del 06/12/2026:** sense canvis d'UML, models, migracions,
+dependències ni serveis de negoci. S'afegeix GET `/medical-record`, protegit per
+`own_view`, amb redirecció a passos només per DRAFT i plantilla de consulta en
+la resta d'estats. El perfil pacient tria consulta o edició (`?edit=1`); el POST
+conserva el contracte, CSRF, validació i persistència originals. Metges sense
+redisseny. El resum de registre es comparteix entre Salut i consulta directa.
+
+Navegació fixa amb CSS, `safe-area-inset-bottom` i reserva d'espai; ResizeObserver
+ajusta la reserva a l'altura real quan creix el text. `<details>` manté nadius
+els desplegables. En rebre focus, un control que quedaria sota la barra es porta
+al centre de l'àrea visible; la navegació mateixa queda exclosa del desplaçament.
+Els enllaços a seguiment/privacitat despleguen els seus ancestres
+en carregar un fragment o canviar-lo, sense dependències ni estat persistent al
+navegador. Sense JavaScript, els panells continuen disponibles per obertura manual.
+
+`scripts/seed_clinical.py` amplia el seed base des del runner i la CLI de seed.
+Una transacció crea només comptes de mostra absents i els seus registres,
+tractaments, visites i historial. Reutilitza el simulador cardíac i
+`AlertService.build_for_measurement` amb la Factory/Strategy existents; no hi ha
+notificacions decoratives ni un sistema nou. Un compte existent es deixa intacte,
+incloent retirades/revisions i files filles absents. Tests de workflows mantenen
+els quatre comptes base; tests específics proven l'ampliació, conservació completa
+de files, decisions posteriors, reintents i rollback. Vegeu SPEC §9 i ROADMAP §10.9.
+
 **Ajustos visuals del 05/12/2026:** només plantilles, CSS i JavaScript; cap canvi
 de backend, models, migracions o regles. Inici presenta sis targetes i després un
 resum de medicació, una visita i una activitat. El resum de visites reutilitza una

@@ -35,3 +35,5 @@ En Linux/macOS, crea l'entorn amb `python3.13` i substitueix `.\.venv\Scripts\py
 Pacients: `pacient.a@example.test` i `pacient.b@example.test`.
 Metges: `metge.a@example.test` i `metge.b@example.test`.
 Contrasenya comuna: `SeniorLifeDemo!13`. A permet provar el registre inicial; B ja té tractament aprovat. Totes les dades són fictícies.
+
+Pacients addicionals: `pacient.c@example.test` i `pacient.d@example.test` amb tractaments variats; `pacient.e@example.test` i `pacient.f@example.test` pendents de revisió. Mateixa contrasenya.

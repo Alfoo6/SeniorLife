@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}El meu registre mèdic{% endblock %}
+{% block content %}
+<a class="text-link" href="{{ url_for('core.profile') }}">{{ icon('arrow-left') }} Tornar al perfil</a>
+<div class="page-heading"><h1>El meu registre mèdic</h1><p>{{ view.record.label }}</p></div>
+<section class="panel workflow-panel" id="medical-record">
+{% include 'medical_records/record_content.html' %}
+</section>
+{% endblock %}

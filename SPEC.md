@@ -1,5 +1,9 @@
 # SeniorLife — Especificació funcional V1
 
+**Revisió P10 autoritzada el 06/12/2026:** ajustos de navegació, Salut, perfil i
+dades fictícies, descrits a §9. Aquesta autorització substitueix el tancament
+provisional anterior només per a aquesta iteració. Sense commits/push.
+
 **Revisió humana del 05/12/2026:** Activitats satisfactòria; desenvolupament
 funcional tancat provisionalment. Només es prepara la distribució de la demo,
 sense noves funcionalitats ni auditoria final. Commit/push pendents de confirmació.
@@ -263,3 +267,38 @@ avisos de seguretat i dades mèdiques. Salut té una targeta de medicació plena
 clicable, amb el desplegable del tractament com a control separat. Cap canvi de
 backend, permisos, models, regles o funcionalitats. No es declara certificació
 WCAG; verificació responsive i funcional registrada a ROADMAP §10.8.
+
+## 9. Revisió d'usabilitat P10 — 06/12/2026
+
+- W1: barra inferior fixa a totes les amplades, amb espai reservat segons l'altura
+  real i l'àrea segura del dispositiu. S'elimina «Espai personal» de la capçalera;
+  la resta d'Inici es conserva.
+- W6: graella de targetes amb icona/títol per a freqüència cardíaca, medicació,
+  visita i registre. Rellotge compacte, plegat inicialment, amb mesures, historial,
+  activació i consentiment existents. No s'incorporen les constants secundàries
+  ni ECG dels originals; es respecta l'abast cardíac vigent.
+- W7: estructura i preses conservades, amb pictograma de medicació. Noms inventats,
+  dosis i horaris diversos a les dades noves; sense indicacions terapèutiques.
+- W16: pacient en mode consulta; «Editar perfil» obre els mateixos camps i
+  validacions. Error manté el formulari; desar retorna a consulta i cancel·lar
+  descarta els canvis. Targetes de registre, Configuració, privacitat i sortida.
+  No existien preferències generals implementades: Configuració dona accés al
+  seguiment existent, sense crear ajustos nous. Metges mantenen el seu perfil,
+  excepte l'eliminació de l'accés redundant a l'àrea mèdica.
+- `/medical-record` accedeix directament als passos si DRAFT i a consulta si
+  PENDING_REVIEW/PENDING_TESTS/VALIDATED. Cap reinici ni registre nou en GET;
+  edició/enviament posteriors continuen sota les regles M1 existents.
+- W14: mateix disseny i models. Quatre pacients addicionals (C–F), dos per metge:
+  C/D validats amb tractaments i historial; E en revisió i F pendent de proves.
+  Cada metge rep quatre peticions de visita i dues alertes pendents persistides.
+  Les mostres noves tenen historial de consentiment fictici concedit i retirat;
+  el seguiment actual queda aturat. Cap consentiment d'un compte existent canvia.
+- Seed base i ampliació clínica són idempotents. Cada mostra nova es crea en una
+  transacció; l'existència del compte impedeix reomplir tasques o tractaments,
+  fins i tot si s'han retirat, revisat o modificat. No es renoven dates caducades.
+  Els noms antics persistits es conserven, per no reescriure historial de preses.
+
+Fonts: P10 W1/W6/W7/W14/W16, DCUS CU1/CU2 i seqüències P7; sense canvis als
+originals, models, migracions, serveis de negoci ni dependències. Activitats,
+grups i login es conserven, excepte la navegació global de les pàgines amb sessió.
+Contactes, Missatges i Videotrucades continuen fora d'abast. Resultats a ROADMAP §10.9.

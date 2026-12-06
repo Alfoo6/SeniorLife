@@ -334,7 +334,10 @@ def test_patient_http_checklist_csrf_home_reminders_and_secondary_record(
     health = client.get("/health").get_data(as_text=True)
     assert "<details ><summary>El meu registre mèdic" in health
     assert "Configuració cardíaca" not in health and "LOW" not in health
-    assert "#medical-record" in client.get("/profile").get_data(as_text=True)
+    # P10 review: the profile now opens the record directly, without passing through Salut.
+    assert 'href="/medical-record"' in client.get("/profile").get_data(as_text=True)
+    record = client.get("/medical-record").get_data(as_text=True)
+    assert "Tractament aprovat" in record and "Demo matí i vespre" in record
 
 
 def test_medication_http_cross_access_and_doctor_edit_retry(

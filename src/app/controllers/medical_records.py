@@ -33,6 +33,16 @@ def overview():
     return render_template("medical_records/overview.html", view=own_view(), state_form=FlaskForm())
 
 
+@bp.get("/medical-record")
+@login_required
+def detail():
+    """Direct owner-only access; a submitted record is always read-only."""
+    view = own_view()
+    if view["record"]["status"] == "DRAFT":
+        return redirect(url_for("medical_records.step", step=1), code=303)
+    return render_template("medical_records/detail.html", view=view)
+
+
 @bp.route("/medical-record/steps/<int:step>", methods=["GET", "POST"])
 @login_required
 def step(step):
@@ -44,7 +54,7 @@ def step(step):
             from ..services.errors import InvalidTransition
 
             raise InvalidTransition()
-        return redirect(url_for("medical_records.overview"), code=303)
+        return redirect(url_for("medical_records.detail"), code=303)
     values = view["record"].copy()
     if values["planned_visit_at"]:
         values["planned_visit_at"] = (

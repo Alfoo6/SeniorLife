@@ -93,7 +93,7 @@ def test_patient_optional_phone_and_cancel(client, login, profile_post, services
     before = services["profile"].get(ids["pacient.a"])
     assert before.data.phone is None
     # Cancel·lar és GET: fins i tot paràmetres manipulats no desen cap camp.
-    response = client.get("/profile?name=Canvi+no+desat")
+    response = client.get("/profile?edit=1&name=Canvi+no+desat")
     assert response.status_code == 200
     assert 'href="/profile">Cancel·lar' in response.get_data(as_text=True)
     assert services["profile"].get(ids["pacient.a"]) == before

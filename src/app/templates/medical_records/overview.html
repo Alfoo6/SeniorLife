@@ -1,19 +1,18 @@
 {% extends 'base.html' %}
-{% from 'medical_records/summary.html' import record_summary %}
 {% block title %}La meva salut{% endblock %}
 {% block content %}
 <a class="text-link" href="{{ url_for('core.home') }}">{{ icon('arrow-left') }} Tornar a l'inici</a>
 <div class="page-heading"><h1>La meva salut</h1><p>El teu metge és {{ view.doctor_name }}.</p></div>
 {% include 'health/patient_monitoring.html' %}
+<div class="health-grid" aria-label="Opcions de salut">
+{% for href, title, symbol in [(url_for('health.history'), 'Freqüència cardíaca', 'heart-pulse'), (url_for('medication.overview'), 'La meva medicació', 'pill'), (url_for('visits.request_visit'), 'Sol·licitar visita', 'calendar-plus'), (url_for('medical_records.detail'), 'El meu registre mèdic', 'clipboard-pen')] %}
+<a class="panel health-card" href="{{ href }}"><span class="module-icon">{{ icon(symbol) }}</span><h2>{{ title }}</h2>{{ icon('arrow-right') }}</a>
+{% endfor %}
+</div>
 {% include 'visits/patient_requests.html' %}
-<section class="panel workflow-panel"><a class="health-medication-link" href="{{ url_for('medication.overview') }}"><span class="module-icon">{{ icon('pill') }}</span><h2>La meva medicació</h2>{{ icon('arrow-right') }}</a>
-{% if view.record.status == 'VALIDATED' %}<details><summary>Consultar el meu tractament</summary>{% for p in view.prescriptions %}<article class="treatment-row"><h3>{{ p.name }}</h3><p>{{ p.dose | int if p.dose == p.dose | int else p.dose }} {{ p.dose_unit }} · {{ p.hours }}</p></article>{% else %}<p>No tens cap tractament actiu.</p>{% endfor %}</details>{% endif %}</section>
 <section class="panel workflow-panel" id="medical-record">
 {% if view.record.status == 'DRAFT' %}<h2>Comencem a cuidar-te</h2><p>Completa el registre inicial en quatre passos. Pots desar-lo i continuar més tard.</p><a class="btn btn-primary" href="{{ url_for('medical_records.step', step=1) }}">{{ icon('clipboard-pen') }} Continuar el registre</a>
 {% else %}<details {% if view.record.status != 'VALIDATED' %}open{% endif %}><summary>El meu registre mèdic · {{ view.record.label }}</summary>
-{% if view.record.status != 'VALIDATED' %}<p>Hem rebut les teves dades. El teu metge se n’ocupa.</p>{% endif %}
-{{ record_summary(view) }}
-{% if view.record.tests_request %}<div class="notice"><div><strong>Informació que et demana el metge</strong><p class="clinical-text">{{ view.record.tests_request }}</p>{% if view.record.tests_results %}<p class="clinical-text">{{ view.record.tests_results }}</p>{% endif %}</div></div>{% endif %}
-{% if view.visits %}<h3>Les teves visites</h3>{% for visit in view.visits %}<p>Videoconsulta simulada · <time data-day-visit data-visit-status="{{ visit.status }}" data-visit-section="medical-record" datetime="{{ visit.at.isoformat() }}">{{ visit.at | visit_time }}</time> · {{ 'Completada' if visit.status == 'COMPLETED' else 'Programada' }}</p>{% endfor %}{% endif %}
+{% include 'medical_records/record_content.html' %}
 </details>{% endif %}</section>
 {% endblock %}

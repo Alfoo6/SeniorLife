@@ -11,6 +11,7 @@ from pathlib import Path
 
 from flask_migrate import upgrade
 
+from scripts.seed_clinical import seed_clinical_samples
 from scripts.seed_demo import seed_demo
 from src.app import create_app
 from src.app.interfaces.clock import SystemClock
@@ -37,6 +38,7 @@ def main():
         upgrade()
     services = app.extensions["seniorlife"]
     seed_demo(services["sessions"], SampleHistoryClock())
+    seed_clinical_samples(services["sessions"], SampleHistoryClock())
     print("Separate fictional medication demo:", target)
     print("Patient B / doctor B; real clock, approval sample from yesterday.")
     app.run(host="127.0.0.1", port=5000, debug=False, use_reloader=False)

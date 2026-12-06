@@ -53,8 +53,13 @@ def profile():
             else:
                 flash("Els canvis del teu perfil s'han desat.", "success")
                 return redirect(url_for("core.profile"), code=303)
-        return render_template("core/profile.html", form=form, profile=view), 422
-    return render_template("core/profile.html", form=form, profile=view)
+        return render_template("core/profile.html", form=form, profile=view, editing=True), 422
+    return render_template(
+        "core/profile.html",
+        form=form,
+        profile=view,
+        editing=request.args.get("edit") == "1" or view.account.role == Role.DOCTOR,
+    )
 
 
 @bp.get("/notices")

@@ -94,7 +94,7 @@ def seed_demo(sessions, clock):
                     now = clock.now()
                     record.status = "VALIDATED"
                     record.diseases = "Antecedents ficticis de demostració"
-                    record.declared_medication = "Tractament Demo B"
+                    record.declared_medication = "Lunèvia (fictici)"
                     record.planned_visit_at = now + timedelta(days=1)
                     record.submitted_at = record.validated_at = now
                     record.validated_by_id = doctor.id
@@ -126,7 +126,7 @@ def seed_demo(sessions, clock):
                     revision = PrescriptionRevision(
                         prescription_id=prescription.id,
                         revision_number=1,
-                        name="Tractament Demo B",
+                        name="Lunèvia (fictici)",
                         dose=1,
                         dose_unit="unitat fictícia",
                         valid_from=now,
@@ -145,7 +145,10 @@ def seed_demo(sessions, clock):
 
 
 if __name__ == "__main__":
+    from .seed_clinical import seed_clinical_samples
+
     app = create_app()
     services = app.extensions["seniorlife"]
     count = seed_demo(services["sessions"], services["clock"])
+    count += seed_clinical_samples(services["sessions"], services["clock"])
     print(f"Demo preparada: {count} comptes nous. Les dades existents es conserven.")
