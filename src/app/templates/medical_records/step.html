@@ -3,7 +3,7 @@
 {% from 'medical_records/summary.html' import record_summary %}
 {% block title %}Registre mèdic · Pas {{ step }}{% endblock %}
 {% block content %}
-<a class="text-link" href="{{ url_for('medical_records.overview') }}">{{ icon('arrow-left') }} Tornar a Salut</a>
+<a class="btn btn-outline-secondary back-button" href="{{ url_for('medical_records.overview') }}">{{ icon('arrow-left') }} Tornar a Salut</a>
 <div class="page-heading"><h1>Registre mèdic inicial</h1><p>Pots desar-ho i continuar més tard.</p></div>
 <nav aria-label="Passos del registre"><ol class="step-progress">{% for n, label in [(1,'Dades mèdiques'),(2,'Medicació'),(3,'Concertar visita'),(4,'Revisió i enviament')] %}<li><a href="{{ url_for('medical_records.step', step=n) }}" {% if n == step %}aria-current="step"{% endif %}><span>{{ n }}</span>{{ label }}</a></li>{% endfor %}</ol></nav>
 <section class="panel workflow-panel"><h2 {% if step == 2 %}class="visually-hidden"{% endif %}>{{ {1:'Les teves dades mèdiques',2:'La medicació que prens',3:'Concertem una visita',4:'Revisió i enviament'}[step] }}</h2>
@@ -23,7 +23,7 @@
 {{ record_summary(view) }}{{ check(form.confirmed) }}
 {% endif %}
 <div class="form-actions">
-{% if step > 1 %}<a class="btn btn-outline-secondary" href="{{ url_for('medical_records.step', step=step-1) }}">{{ icon('arrow-left') }} Tornar enrere</a>{% endif %}
+{% if step > 1 %}<a class="btn btn-outline-secondary back-button" href="{{ url_for('medical_records.step', step=step-1) }}">{{ icon('arrow-left') }} Tornar enrere</a>{% endif %}
 {% if step < 4 %}<button class="btn btn-outline-secondary" name="intent" value="save">Desar per més tard</button><button class="btn btn-primary" name="intent" value="continue">Continuar {{ icon('arrow-right') }}</button>
 {% else %}<button class="btn btn-primary" type="submit">{{ icon('send') }} Enviar al metge</button>{% endif %}
 </div></form></section>

@@ -2,7 +2,7 @@
 {% from 'components/form_macros.html' import field, errors %}
 {% block title %}Parlar amb el meu metge{% endblock %}
 {% block content %}
-<a class="text-link" href="{{ url_for('medical_records.overview') }}">{{ icon('arrow-left') }} Tornar a Salut</a>
+<a class="btn btn-outline-secondary back-button" href="{{ url_for('medical_records.overview') }}">{{ icon('arrow-left') }} Tornar a Salut</a>
 <div class="page-heading"><h1>Parlar amb el meu metge</h1><p>El metge et proposarà un dia i una hora.</p></div>
 <div class="notice">{{ icon('info') }}<p>Aquest servei no és per a urgències. La resposta no és immediata.</p></div>
 <section class="panel workflow-panel">{{ errors(form) }}

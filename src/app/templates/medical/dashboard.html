@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% block title %}Àrea mèdica{% endblock %}
 {% block content %}
-<a class="text-link" href="{{ url_for('core.home') }}">{{ icon('arrow-left') }} Tornar a l'inici</a>
+<a class="btn btn-outline-secondary back-button" href="{{ url_for('core.home') }}">{{ icon('arrow-left') }} Tornar a l'inici</a>
 <div class="page-heading"><p class="eyebrow">EL TEU ESPAI MÈDIC</p><h1>Àrea mèdica</h1><p>Registres i revisió dels teus pacients assignats.</p></div>
 {% include 'medical/dashboard_content.html' %}
 {% endblock %}

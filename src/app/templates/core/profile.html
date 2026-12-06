@@ -7,7 +7,7 @@
 {% if editing %}<p class="field-hint">Correu del compte</p><p class="account-email">{{ profile.account.email }}</p>{% endif %}
 {% if profile.doctor_name %}<p class="field-hint">Metge assignat</p><p>{{ profile.doctor_name }}</p>{% endif %}
 {% if editing %}<p class="identity-hint">El correu, el rol i l'assignació mèdica no es poden modificar.</p>{% endif %}
-{% if profile.account.role == 'DOCTOR' %}<form method="post" action="{{ url_for('auth.logout') }}">{{ logout_form.hidden_tag() }}<button class="btn btn-outline-secondary w-100" type="submit">{{ icon('log-out') }} Tancar sessió</button></form>{% endif %}</aside>
+{% if profile.account.role == 'DOCTOR' %}<form method="post" action="{{ url_for('auth.logout') }}">{{ logout_form.hidden_tag() }}<button class="btn btn-danger logout-button w-100" type="submit">{{ icon('log-out') }} Tancar sessió</button></form>{% endif %}</aside>
 <section class="panel profile-panel" aria-labelledby="data-title"><h2 id="data-title">Les meves dades</h2>{{ errors(form) }}
 {% if editing %}
 <form method="post" novalidate>{{ form.hidden_tag() }}
@@ -30,7 +30,7 @@
   <a class="panel profile-action" href="{{ url_for('medical_records.detail') }}">{{ icon('clipboard-pen') }}<span>El meu registre mèdic</span></a>
   <details class="panel profile-settings"><summary class="profile-action">{{ icon('settings') }}<span>Configuració</span></summary><div class="settings-content"><a class="btn btn-outline-secondary" href="{{ url_for('medical_records.overview', _anchor='monitoring') }}">{{ icon('watch') }} Seguiment del rellotge</a></div></details>
   <a class="panel profile-action" href="{{ url_for('medical_records.overview', _anchor='privacy') }}">{{ icon('shield-check') }}<span>Privacitat i permisos</span></a>
-  <form method="post" action="{{ url_for('auth.logout') }}">{{ logout_form.hidden_tag() }}<button class="panel profile-action" type="submit">{{ icon('log-out') }}<span>Tancar sessió</span></button></form>
+  <form method="post" action="{{ url_for('auth.logout') }}">{{ logout_form.hidden_tag() }}<button class="panel profile-action logout-button" type="submit">{{ icon('log-out') }}<span>Tancar sessió</span></button></form>
 </div>
 {% endif %}
 {% endblock %}

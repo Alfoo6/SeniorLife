@@ -403,6 +403,8 @@ button,a,input,summary {
   --bs-btn-hover-border-color:var(--green);
 }
 
+.page-container>.back-button { margin-bottom:16px; }
+
 .modules-section {
   margin-top:32px;
 }
@@ -1191,6 +1193,20 @@ textarea.form-control { min-height:120px; }
 .profile-actions { grid-template-columns:repeat(4,minmax(0,1fr)); align-items:start; margin-top:24px; }
 .profile-action { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; min-height:150px; width:100%; padding:20px 16px; text-align:center; color:var(--ink); text-decoration:none; font-weight:650; overflow-wrap:anywhere; }
 .profile-action svg { width:32px; height:32px; color:var(--green); }
+.logout-button {
+  --bs-btn-bg:var(--error);
+  --bs-btn-border-color:var(--error);
+  --bs-btn-hover-bg:#983434;
+  --bs-btn-hover-border-color:#983434;
+  --bs-btn-active-bg:#802b2b;
+  --bs-btn-active-border-color:#802b2b;
+  color:#fff;
+  background:var(--error);
+  border-color:var(--error);
+}
+.logout-button:hover,.logout-button:focus-visible { color:#fff; background:#983434; border-color:#983434; }
+.logout-button:active { color:#fff; background:#802b2b; border-color:#802b2b; }
+.logout-button svg { color:inherit; }
 .profile-settings { padding:0; }
 .profile-settings>summary { list-style:none; }
 .profile-settings>summary::-webkit-details-marker { display:none; }

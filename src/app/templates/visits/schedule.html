@@ -2,7 +2,7 @@
 {% from 'components/form_macros.html' import field, errors %}
 {% block title %}Programar visita{% endblock %}
 {% block content %}
-<a class="text-link" href="{{ url_for('medical.dashboard', _anchor='visit-requests') }}">{{ icon('arrow-left') }} Tornar a les sol·licituds</a>
+<a class="btn btn-outline-secondary back-button" href="{{ url_for('medical.dashboard', _anchor='visit-requests') }}">{{ icon('arrow-left') }} Tornar a sol·licituds</a>
 <div class="page-heading"><p class="eyebrow">SOL·LICITUD DE VISITA</p><h1>{{ visit.patient_name }}</h1><p>{{ visit.reason_label }} · {{ visit.modality_label }}</p></div>
 <section class="panel workflow-panel"><h2>Què demana el pacient?</h2><p class="clinical-text">{{ visit.note or 'Sense cap nota addicional.' }}</p><p class="field-hint">Sol·licitada el {{ visit.requested_at | local_time }}.</p>
 {% if visit.status == 'REQUESTED' %}{{ errors(form) }}<form method="post" novalidate>{{ form.hidden_tag() }}{{ field(form.scheduled_at, 'Data i hora futures. Hora local de Madrid.', true) }}{{ field(form.response_note, 'El pacient la veurà juntament amb la data i hora.') }}<button class="btn btn-primary mt-3">{{ icon('calendar-days') }} Confirmar visita</button></form>

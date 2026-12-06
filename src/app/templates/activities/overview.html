@@ -2,7 +2,7 @@
 {% from 'activities/components.html' import group_card, activity_card %}
 {% block title %}Activitats{% endblock %}
 {% block content %}
-<a class="text-link" href="{{ url_for('core.home') }}">{{ icon('arrow-left') }} Tornar a Inici</a>
+<a class="btn btn-outline-secondary back-button" href="{{ url_for('core.home') }}">{{ icon('arrow-left') }} Tornar a Inici</a>
 <div class="page-heading"><h1>Grups i activitats</h1></div>
 <nav class="group-tabs" aria-label="Grups d’interès">
   <a href="{{ url_for('activities.overview') }}" {% if tab == 'mine' %}aria-current="page"{% endif %}>{{ icon('users-round') }} Els meus grups</a>

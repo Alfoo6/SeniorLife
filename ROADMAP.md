@@ -647,3 +647,32 @@ no s'inventen preferències generals. Nucli cardíac simulat, sense constants no
 ni dispositius/serveis externs. Sense prova en dispositius físics ni certificació
 WCAG. README només amplia les credencials d'exemple. Cap dependència, migració,
 canvi de model, commit o push. Pendent de revisió humana.
+
+### 10.10 Botons de sortida i retorn — 06/12/2026
+
+Dos ajustos visuals autoritzats després del feedback de l'equip. «Tancar sessió»
+utilitza el vermell existent de la paleta (#B84040), amb icona/text blancs i
+estats hover, focus i premut més foscos, tant al perfil pacient com al mèdic.
+Els onze retorns de text passen a botons amb fletxa i etiqueta breu, reutilitzant
+`.btn-outline-secondary`; es conserva el retorn al pas anterior del formulari i
+s'unifica també el de la pantalla d'error. Mateixos href, accions POST, camps
+CSRF i nombre d'accessos: sense destinacions ni funcionalitats noves.
+
+**Verificació:** suite completa amb cobertura, **210 passed, 98%**, **178,61 s**.
+Ruff correcte, format **95 files already formatted**, `pip check` correcte i
+`git diff --check` sense errors. Cap canvi de Python, tests, models ni dades.
+
+**UI:** Edge headless, **48 combinacions pantalla/mida** a 1280×900, 820×1180 i
+390×844, incloent Salut, Medicació, historial, registre, visites, grups, quatre
+passos del formulari, àrea mèdica i errors. Clics de tots els retorns comprovats,
+amb les mateixes destinacions i paràmetres. Botons d'almenys 48 px, sense
+desbordament horitzontal ni errors JS. **24 estats de sortida** verificats
+(dos rols × tres mides × normal/hover/focus/premut): contrast mínim text/fons
+**5,46:1**, icona blanca i focus visible. Sortida real amb CSRF i denegació de
+consulta del perfil després de tancar sessió, sense alterar dades persistides.
+Captures i informe a tmp/button-review-ui; sense certificació WCAG completa.
+
+Còpia de seguretat abans del reinici; les **166 files** de les dues bases locals
+es conserven exactament. Servidor anterior identificat i aturat, una única demo
+al port **5000**, amb la mateixa base i sense reloader. Sense dependències noves,
+refactoritzacions, commits ni push. Pendent de revisió humana.

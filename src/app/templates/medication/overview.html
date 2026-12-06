@@ -2,7 +2,7 @@
 {% from 'components/form_macros.html' import errors %}
 {% block title %}La meva medicació{% endblock %}
 {% block content %}
-<a class="text-link" href="{{ url_for('core.home') }}">{{ icon('arrow-left') }} Tornar a l'inici</a>
+<a class="btn btn-outline-secondary back-button" href="{{ url_for('core.home') }}">{{ icon('arrow-left') }} Tornar a l'inici</a>
 <div class="page-heading medication-heading"><span class="module-icon">{{ icon('pill') }}</span><div><h1>La meva medicació</h1><p>Avui · {{ day.today.strftime('%d/%m/%Y') }}</p></div></div>
 {{ errors(form) }}
 {% if day.total %}<section class="panel medication-progress" aria-label="Progrés d'avui"><div><strong>{{ day.taken }} de {{ day.total }} preses fetes</strong>{% if day.taken == day.total %}<p>Totes les preses registrades.</p>{% endif %}</div><progress value="{{ day.taken }}" max="{{ day.total }}" aria-label="Preses fetes avui">{{ day.taken }} de {{ day.total }}</progress></section>{% endif %}

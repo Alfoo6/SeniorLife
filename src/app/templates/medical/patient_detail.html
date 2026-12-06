@@ -4,7 +4,7 @@
 {% macro action_form(action, label) %}<form method="post" action="{{ url_for('medical.action', patient_id=view.patient_id, action=action) }}">{{ forms.simple.hidden_tag() }}<button class="btn btn-primary">{{ label }}</button></form>{% endmacro %}
 {% block title %}{{ view.name }} · Detall mèdic{% endblock %}
 {% block content %}
-<a class="text-link" href="{{ url_for('medical.dashboard') }}">{{ icon('arrow-left') }} Tornar als pacients</a>
+<a class="btn btn-outline-secondary back-button" href="{{ url_for('medical.dashboard') }}">{{ icon('arrow-left') }} Tornar als pacients</a>
 <div class="page-heading"><p class="eyebrow">DETALL MÈDIC DEL PACIENT</p><h1>{{ view.name }}</h1><span class="role-chip">{{ view.record.label }}</span></div>
 {% include 'visits/doctor_requests.html' %}
 <nav class="section-links" aria-label="Seccions mèdiques"><a href="#record">Dades mèdiques</a><a href="#visits">Visites i proves</a><a href="#treatment">Tractament</a><a href="#thresholds">Llindars</a><a href="#monitoring">Seguiment</a><a href="#alerts">Alertes</a><a href="#validation">Validació</a></nav>

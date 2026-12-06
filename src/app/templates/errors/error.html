@@ -1,3 +1,3 @@
 {% extends 'base.html' %}
 {% block title %}No s'ha pogut completar l'acció{% endblock %}
-{% block content %}<section class="panel empty-state"><span class="error-code">{{ status }}</span><h1>{{ message }}</h1><p>Pots tornar a l'inici i provar-ho de nou.</p><a class="btn btn-primary" href="{{ url_for('core.home') }}">{{ icon('house') }} Tornar a l'inici</a></section>{% endblock %}
+{% block content %}<section class="panel empty-state"><span class="error-code">{{ status }}</span><h1>{{ message }}</h1><p>Pots tornar a l'inici i provar-ho de nou.</p><a class="btn btn-outline-secondary back-button" href="{{ url_for('core.home') }}">{{ icon('arrow-left') }} Tornar a l'inici</a></section>{% endblock %}
